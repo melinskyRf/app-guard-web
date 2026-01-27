@@ -1,7 +1,6 @@
 export interface Application {
   id: string;
   name: string;
-  path: string;
   addedAt: Date;
 }
 

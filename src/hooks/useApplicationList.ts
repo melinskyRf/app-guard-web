@@ -4,23 +4,22 @@ import { Application, ListType } from '@/types/application';
 const generateId = () => Math.random().toString(36).substring(2, 9);
 
 const initialWhitelist: Application[] = [
-  { id: generateId(), name: 'chrome.exe', path: 'C:\\Program Files\\Google\\Chrome\\chrome.exe', addedAt: new Date() },
-  { id: generateId(), name: 'notepad.exe', path: 'C:\\Windows\\System32\\notepad.exe', addedAt: new Date() },
+  { id: generateId(), name: 'chrome.exe', addedAt: new Date() },
+  { id: generateId(), name: 'notepad.exe', addedAt: new Date() },
 ];
 
 const initialBlacklist: Application[] = [
-  { id: generateId(), name: 'malware.exe', path: 'C:\\Temp\\malware.exe', addedAt: new Date() },
+  { id: generateId(), name: 'malware.exe', addedAt: new Date() },
 ];
 
 export function useApplicationList() {
   const [whitelist, setWhitelist] = useState<Application[]>(initialWhitelist);
   const [blacklist, setBlacklist] = useState<Application[]>(initialBlacklist);
 
-  const addApplication = useCallback((listType: ListType, name: string, path: string) => {
+  const addApplication = useCallback((listType: ListType, name: string) => {
     const newApp: Application = {
       id: generateId(),
       name,
-      path,
       addedAt: new Date(),
     };
 
@@ -46,7 +45,7 @@ export function useApplicationList() {
     if (app) {
       removeApplication(fromList, id);
       const targetList = fromList === 'whitelist' ? 'blacklist' : 'whitelist';
-      addApplication(targetList, app.name, app.path);
+      addApplication(targetList, app.name);
     }
   }, [whitelist, blacklist, removeApplication, addApplication]);
 

@@ -3,5 +3,3 @@ export interface Application {
   name: string;
   addedAt: Date;
 }
-
-export type ListType = 'whitelist' | 'blacklist';

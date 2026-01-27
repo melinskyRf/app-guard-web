@@ -12,10 +12,10 @@ export function Header() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground">
-                Application Whitelist/Blacklist
+                Application Blacklist
               </h1>
               <p className="text-muted-foreground">
-                Gerencie as aplicações permitidas e bloqueadas no sistema
+                Gerencie os processos bloqueados no sistema
               </p>
             </div>
           </div>

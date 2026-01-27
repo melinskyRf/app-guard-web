@@ -1,20 +1,17 @@
 import { useState } from 'react';
-import { ListType } from '@/types/application';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, FolderOpen } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface AddApplicationFormProps {
-  onAdd: (listType: ListType, name: string) => void;
+  onAdd: (name: string) => void;
 }
 
 export function AddApplicationForm({ onAdd }: AddApplicationFormProps) {
   const [name, setName] = useState('');
-  const [listType, setListType] = useState<ListType>('whitelist');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,9 +21,9 @@ export function AddApplicationForm({ onAdd }: AddApplicationFormProps) {
       return;
     }
 
-    onAdd(listType, name.trim());
+    onAdd(name.trim());
     setName('');
-    toast.success(`Processo adicionado à ${listType === 'whitelist' ? 'Whitelist' : 'Blacklist'}`);
+    toast.success('Processo adicionado à Blacklist');
   };
 
   return (
@@ -48,19 +45,6 @@ export function AddApplicationForm({ onAdd }: AddApplicationFormProps) {
               onChange={(e) => setName(e.target.value)}
               className="font-mono"
             />
-          </div>
-          
-          <div className="space-y-2 sm:w-40">
-            <Label htmlFor="list">Lista</Label>
-            <Select value={listType} onValueChange={(v) => setListType(v as ListType)}>
-              <SelectTrigger id="list">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="whitelist">Whitelist</SelectItem>
-                <SelectItem value="blacklist">Blacklist</SelectItem>
-              </SelectContent>
-            </Select>
           </div>
           
           <div className="flex items-end">

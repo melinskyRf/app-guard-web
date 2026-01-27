@@ -18,18 +18,13 @@ export function ApiInfo() {
         <div className="bg-muted p-4 rounded-lg font-mono text-sm space-y-2">
           <div className="flex items-center gap-2">
             <Code className="h-4 w-4 text-chart-2 flex-shrink-0" />
-            <code className="text-foreground">GET /api/whitelist</code>
-            <span className="text-muted-foreground">- Lista aplicações permitidas</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Code className="h-4 w-4 text-chart-2 flex-shrink-0" />
             <code className="text-foreground">GET /api/blacklist</code>
-            <span className="text-muted-foreground">- Lista aplicações bloqueadas</span>
+            <span className="text-muted-foreground">- Lista processos bloqueados</span>
           </div>
           <div className="flex items-center gap-2">
             <Code className="h-4 w-4 text-chart-2 flex-shrink-0" />
             <code className="text-foreground">POST /api/check</code>
-            <span className="text-muted-foreground">- Verifica se app é permitida</span>
+            <span className="text-muted-foreground">- Verifica se processo está bloqueado</span>
           </div>
         </div>
         

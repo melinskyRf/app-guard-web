@@ -1,7 +1,15 @@
-import { Shield } from 'lucide-react';
+import { Shield, EyeOff } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
 export function Header() {
+  const handleHideAll = () => {
+    // Esta função será chamada pelo C++ via API
+    toast.info('Comando enviado para o C++');
+    console.log('HIDE_ALL_COMMAND'); // O C++ pode escutar este log
+  };
+
   return (
     <header className="border-b bg-card">
       <div className="container py-6">
@@ -19,7 +27,13 @@ export function Header() {
               </p>
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <Button variant="destructive" onClick={handleHideAll}>
+              <EyeOff className="h-4 w-4 mr-2" />
+              Invisível
+            </Button>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </header>

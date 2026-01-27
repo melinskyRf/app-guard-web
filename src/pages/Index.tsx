@@ -1,12 +1,36 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Header } from '@/components/Header';
+import { ApplicationList } from '@/components/ApplicationList';
+import { AddApplicationForm } from '@/components/AddApplicationForm';
+import { ApiInfo } from '@/components/ApiInfo';
+import { useApplicationList } from '@/hooks/useApplicationList';
 
 const Index = () => {
+  const { whitelist, blacklist, addApplication, removeApplication, moveApplication } = useApplicationList();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Header />
+      
+      <main className="container py-8 space-y-8">
+        <AddApplicationForm onAdd={addApplication} />
+        
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ApplicationList
+            applications={whitelist}
+            listType="whitelist"
+            onRemove={removeApplication}
+            onMove={moveApplication}
+          />
+          <ApplicationList
+            applications={blacklist}
+            listType="blacklist"
+            onRemove={removeApplication}
+            onMove={moveApplication}
+          />
+        </div>
+        
+        <ApiInfo />
+      </main>
     </div>
   );
 };
